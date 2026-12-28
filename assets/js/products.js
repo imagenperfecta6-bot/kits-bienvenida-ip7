@@ -63,9 +63,8 @@ const BUILDER_ITEMS = CATAPROM_ROWS
 
 // Paso 1: empaque (se elige uno solo).
 const BUILDER_PACKS = [
-  { id: "caja-negra", emoji: "🖤", name: "Caja negra", description: "Con cinta en satín y moño." },
-  { id: "caja-kraft", emoji: "📦", name: "Caja kraft", description: "Con cinta en satín y moño." },
-  { id: "caja-individual", emoji: "🎁", name: "Caja individual", description: "Empaque a la medida del set." },
+  { id: "caja-kraft", emoji: "📦", name: "Caja kraft", description: "Color natural, con cinta en satín y moño." },
+  { id: "caja-individual", emoji: "🎁", name: "Caja individual", description: "En kraft natural, a la medida del set." },
   { id: "bolsa", emoji: "🛍️", name: "Bolsa / tote", description: "El empaque también se reutiliza." },
 ];
 
@@ -164,9 +163,9 @@ const KITS = [
       { item: "te-722" },
       { item: "te-579" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja negra + cinta en satín + moño" },
+      { name: "Caja kraft + cinta en satín + moño" },
     ],
-    pack: "caja-negra",
+    pack: "caja-kraft",
   },
   {
     id: "distincion",
@@ -207,7 +206,7 @@ const KITS = [
       { item: "of-654" },
       { item: "glimmer" },
       { name: "Tarjeta personalizada" },
-      { name: "Empaque caja individual" },
+      { name: "Caja individual en kraft" },
     ],
     pack: "caja-individual",
   },

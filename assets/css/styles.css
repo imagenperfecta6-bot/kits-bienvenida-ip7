@@ -272,7 +272,7 @@ input,select,textarea{ font:inherit; color:inherit; }
 .step-counter{ font-size:.85rem; font-weight:600; color:var(--blue); background:#fff; padding:6px 14px; border-radius:999px; margin-bottom:16px; border:1px solid var(--line); }
 .step-counter.bump{ animation:bump .4s ease; }
 
-.pack-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+.pack-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
 .pack-card{
   position:relative; text-align:left; background:var(--surface); border:2px solid var(--line); border-radius:var(--radius-sm);
   padding:16px; transition:border-color .2s, transform .2s, box-shadow .2s;
@@ -528,6 +528,7 @@ input,select,textarea{ font:inherit; color:inherit; }
   .promo-text{ padding:40px 28px 0; }
   .promo-visual{ min-height:300px; }
   .pack-grid{ grid-template-columns:repeat(2, 1fr); }
+  .pack-card:last-child:nth-child(odd){ grid-column:span 2; }
   .faq-wrap{ grid-template-columns:1fr; gap:24px; }
   .footer-inner{ grid-template-columns:1fr; }
   .product-card{ grid-template-columns:1fr; }

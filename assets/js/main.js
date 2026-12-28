@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (l.type === "product") return !!itemById(l.id);
         if (l.type === "custom") {
           l.items = (l.items || []).filter((id) => itemById(id));
+          if (!packById(l.pack)) l.pack = BUILDER_PACKS[0].id; // empaques retirados (caja negra)
           return true;
         }
         return false;
