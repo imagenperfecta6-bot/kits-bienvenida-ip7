@@ -1131,7 +1131,7 @@ const CATAPROM_ROWS = [
   ["VENTURA CE","Ventura Resaltador Cera","escritura","ventura-ce","Amarillo-Resaltador Amarillo:#FDD835|Azul-Resaltador Azul:#1E88E5|Naranja-Resaltador Naranja:#FB8C00|Negro-Resaltador Amarillo:#000000|Rojo-Resaltador Rosado:#E53935|Silver-Resaltador Amarillo:#B0BEC5|Verde-Resaltador Verde:#43A047","VENTURA%20CE/ventura-resaltador-cera"],
   ["STAND-PEN","Bolígrafo Stand Pen","escritura","stand-pen","Blanco:#FFFFFF","STAND-PEN/bol-grafo-stand-pen"],
   ["Kord Bambo","Bolígrafo Kord Bamboo","escritura","kord-bambo","","Kord%20Bambo/bol-grafo-kord-bamboo"],
-  ["EST-CARTON","Estuche Cartón - (Prod. Nacional)","escritura","est-carton","Negro:#000000","EST-CARTON/estuche-cart-n---producci-n-nacional"],
+  ["EST-CARTON","Estuche Cartón","escritura","est-carton","Negro:#000000","EST-CARTON/estuche-cart-n---producci-n-nacional"],
   ["ASTON-STY","Aston Stylus Metálico","escritura","aston-sty","Azul:#1E88E5|Blanco:#FFFFFF|Negro:#000000|Rojo:#E53935|Silver:#B0BEC5|Verde:#43A047","ASTON-STY/aston-stylus-met-lico"],
   ["FOREST-B","Bolígrafo Forest Bamboo","escritura","forest-b","Negro:#000000|Rojo:#E53935","FOREST-B/bol-grafo-forest-bamboo"],
   ["VENT-S-4-1","Ventura Stylus 4-1","escritura","vent-s-4-1","Azul:#1E88E5|Blanco:#FFFFFF|Silver:#B0BEC5","VENT-S-4-1/ventura-stylus-4-1"],
