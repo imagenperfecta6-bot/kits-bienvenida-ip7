@@ -226,9 +226,10 @@ const KITS = [
       { item: "of-660" },
       { item: "mu-441" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja kraft + cinta en satín + moño" },
+      { name: "Caja kraft + cinta beige en satín + moño" },
     ],
     pack: "caja-kraft",
+    photo: "assets/img/kits/kit-06-oficina-ideal.webp",
   },
   {
     id: "luxury-office",
