@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kits de Bienvenida — Imagen Perfecta 7</title>
+  <meta name="description" content="Kits de bienvenida y merch personalizado con tu marca para colaboradores, clientes y estudiantes. Elige un kit, ármalo con más de mil productos en inventario y solicita tu cotización.">
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- ============================ NAVBAR ============================ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand" aria-label="Imagen Perfecta 7 — inicio">
+        <img src="assets/img/brand/logo-ip7-azul.png" alt="Imagen Perfecta Sie7e — Asesores en Marketing" class="brand-logo" width="290" height="178">
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#productos">Productos</a>
+        <a href="#kits">Kits listos</a>
+        <a href="#ocasiones">Ocasiones</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-chip js-open-cart" type="button" aria-label="Ver mi cotización">
+          <span aria-hidden="true">🛍️</span>
+          <span class="cart-chip-label">Mi cotización</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm nav-cta js-open-quote">Cotizar ahora</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="inicio">
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="switch" role="navigation" aria-label="Accesos rápidos">
+          <a href="#productos" class="switch-item is-active">Arma tu kit</a>
+          <a href="#kits" class="switch-item">Kits listos</a>
+        </div>
+        <h1>Haz que el primer día se recuerde con <span class="grad">merch personalizado</span> de verdad.</h1>
+        <p class="hero-lead">Dale la bienvenida a tu equipo, tus clientes o tus estudiantes con productos útiles que llevan tu marca. Elige un kit listo o ármalo a tu medida: nosotros lo personalizamos, lo empacamos y te lo entregamos.</p>
+        <div class="hero-actions">
+          <a href="#productos" class="btn btn-primary btn-lg btn-arrow">Escoger productos <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#kits" class="btn btn-white btn-lg">Ver kits listos</a>
+        </div>
+        <p class="hero-proof">
+          <span class="dot-live" aria-hidden="true"></span>
+          <strong data-count-items>1.000+</strong> productos con inventario · actualizado <span data-updated>esta semana</span>
+        </p>
+      </div>
+      <div class="hero-float" id="heroFloat" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============== ESCOGE TUS PRODUCTOS / ARMA TU KIT (primero) ============== -->
+    <section class="section section-soft" id="productos">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Arma tu kit</span>
+            <h2>Escoge tus productos</h2>
+            <p>Más de mil referencias con inventario disponible. Agrega las que quieras a tu kit, elige el empaque y solicita tu cotización.</p>
+          </div>
+          <span class="badge-count"><strong data-count-items>1.000+</strong> referencias disponibles</span>
+        </div>
+
+        <div class="cat-grid" id="catGrid"></div>
+
+        <div class="builder" id="builder">
+          <span id="arma-tu-kit" class="anchor" aria-hidden="true"></span>
+          <div class="builder-steps">
+            <div class="builder-step" id="builderProducts">
+              <div class="step-head">
+                <h3 class="step-title"><span class="step-num">1</span> Escoge los productos</h3>
+                <span class="step-counter" id="builderCounter">0 seleccionados</span>
+              </div>
+              <div class="builder-tools">
+                <label class="search">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+                  <input type="search" id="builderSearch" placeholder="Busca por producto o referencia (ej. morral, TE-618)" aria-label="Buscar producto">
+                </label>
+              </div>
+              <div class="tabs" id="builderTabs" role="tablist" aria-label="Categorías"></div>
+              <div class="item-grid" id="itemGrid"></div>
+              <p class="item-empty" id="itemEmpty" hidden>No encontramos productos con esa búsqueda. Escríbelo en las notas de tu kit y lo buscamos por ti.</p>
+              <div class="item-more">
+                <button type="button" class="btn btn-outline" id="itemMore" hidden>Ver más productos</button>
+                <small class="item-count" id="itemCount"></small>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <h3 class="step-title"><span class="step-num">2</span> Elige el empaque</h3>
+              <div class="pack-grid" id="packGrid"></div>
+            </div>
+          </div>
+
+          <aside class="builder-summary" id="builderSummary" aria-label="Resumen de tu kit">
+            <h3 class="step-title"><span class="step-num">3</span> Tu kit</h3>
+            <div class="summary-visual" id="summaryVisual" aria-hidden="true"></div>
+            <label class="field">
+              <span>Nombre del kit</span>
+              <input type="text" id="builderName" maxlength="60" placeholder="Ej. Kit nuevos ingresos 2027">
+            </label>
+            <div class="summary-block">
+              <span class="summary-label">Empaque</span>
+              <p class="summary-pack" id="summaryPack">Sin elegir</p>
+            </div>
+            <div class="summary-block">
+              <span class="summary-label">Productos</span>
+              <ul class="summary-list" id="summaryList"></ul>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="builderCard" checked>
+              <span>Incluir tarjeta de bienvenida personalizada</span>
+            </label>
+            <div class="field">
+              <span>Cantidad de kits</span>
+              <div class="qty" data-qty>
+                <button type="button" class="qty-btn" data-step="-1" aria-label="Menos">−</button>
+                <input type="number" id="builderQty" inputmode="numeric" aria-label="Cantidad de kits">
+                <button type="button" class="qty-btn" data-step="1" aria-label="Más">+</button>
+              </div>
+              <small class="field-hint" id="builderQtyHint"></small>
+            </div>
+            <label class="field">
+              <span>Notas de personalización <small>(opcional)</small></span>
+              <textarea id="builderNotes" rows="2" maxlength="300" placeholder="Colores, tallas, técnica de marcación, fecha de entrega…"></textarea>
+            </label>
+            <p class="builder-msg" id="builderMsg" role="status"></p>
+            <button type="button" class="btn btn-primary btn-block" id="builderAdd">Agregar a mi cotización</button>
+            <button type="button" class="btn-link" id="builderReset">Empezar de nuevo</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ KITS ============================ -->
+    <section class="section" id="kits">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Kits listos</span>
+            <h2>¿Prefieres algo ya armado?</h2>
+            <p>Combinaciones pensadas para cada perfil. Agrégalas tal cual o ajústalas con <strong>Personalizar</strong>.</p>
+          </div>
+          <div class="pills" id="kitFilters" role="tablist" aria-label="Filtrar kits por línea"></div>
+        </div>
+        <div class="kits-grid" id="kitsGrid"></div>
+        <p class="swipe-hint" aria-hidden="true">Desliza para ver más kits →</p>
+      </div>
+    </section>
+
+    <!-- ===================== OCASIONES (pestañas) ===================== -->
+    <section class="section section-soft" id="ocasiones">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="eyebrow">Para cada momento</span>
+          <h2>Un kit para cada ocasión</h2>
+        </div>
+        <div class="occ-tabs" id="occTabs" role="tablist" aria-label="Ocasiones"></div>
+        <div class="occ-panel" id="occPanel">
+          <div class="occ-text">
+            <span class="occ-emoji" id="occEmoji"></span>
+            <h2 id="occTitle"></h2>
+            <p id="occBody"></p>
+            <a href="#kits" class="btn btn-outline" id="occCta"></a>
+          </div>
+          <div class="occ-visual">
+            <div class="occ-circle" aria-hidden="true"></div>
+            <div class="occ-items" id="occItems"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CÓMO FUNCIONA ========================= -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="eyebrow">Proceso</span>
+          <h2>Así de fácil funciona</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="steps-emoji" aria-hidden="true">🛒</span><h3>Elige o arma</h3><p>Agrega kits listos o arma uno nuevo con los productos que quieras.</p></li>
+          <li><span class="steps-emoji" aria-hidden="true">📩</span><h3>Recibe tu propuesta</h3><p>Tu asesor te envía precios, tiempos y una muestra digital con tu logo.</p></li>
+          <li><span class="steps-emoji" aria-hidden="true">✅</span><h3>Aprueba</h3><p>Ajustamos lo que necesites y confirmamos colores, marcación y fecha.</p></li>
+          <li><span class="steps-emoji" aria-hidden="true">📦</span><h3>Recibe tus kits</h3><p>Producimos, personalizamos y armamos cada kit listo para entregar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================= PREGUNTAS ========================= -->
+    <section class="section section-soft" id="preguntas">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Lo que más nos preguntan</h2>
+          <p>¿Tienes otra duda? Escríbela en los comentarios de tu solicitud o háblanos por WhatsApp.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Cuál es el pedido mínimo?</summary>
+            <p>Cotizamos desde 20 unidades, tanto en kits como en productos sueltos.</p>
+          </details>
+          <details>
+            <summary>¿Los productos están disponibles?</summary>
+            <p>Solo mostramos productos con inventario para un pedido mínimo, y revisamos el inventario cada semana. Como se mueve todos los días, tu asesor confirma colores y disponibilidad en la cotización.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar productos de un kit?</summary>
+            <p>Sí. Usa <strong>Personalizar</strong> en cualquier kit: se carga en el armador y puedes quitar, agregar o cambiar el empaque.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cotizar un producto suelto?</summary>
+            <p>Sí. Abre cualquier producto y usa <strong>Cotizar este producto</strong> para agregarlo a tu cotización con la cantidad que necesites.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se personalizan los productos?</summary>
+            <p>Marcamos tu logo con la técnica adecuada para cada material (tampografía, láser, sublimación, bordado, entre otras). Antes de producir te enviamos una muestra digital para aprobar.</p>
+          </details>
+          <details>
+            <summary>¿Por qué no aparecen precios?</summary>
+            <p>Cada kit se cotiza según cantidad, técnica de marcación y empaque. Así te damos el mejor precio para tu pedido real.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="cta">
+          <span class="cta-kicker">👋 ¡Hablemos!</span>
+          <h2>¿Listo para darle la bienvenida a tu equipo?</h2>
+          <p>Revisa tu selección y envíala a tu asesor en un par de clics.</p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-gold btn-lg js-open-quote">Solicitar cotización</button>
+            <a class="btn btn-outline-light btn-lg" id="ctaWhatsapp" href="#" target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <img src="assets/img/brand/logo-ip7-blanco.png" alt="Imagen Perfecta Sie7e" class="footer-logo" width="290" height="178" loading="lazy">
+        <p>Cl. 72A #63-12, Bogotá, Colombia</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <p><a href="mailto:mercadeo@ip7.com.co">mercadeo@ip7.com.co</a></p>
+        <p><a href="mailto:servicioalcliente@ip7.com.co">servicioalcliente@ip7.com.co</a></p>
+        <p>Lunes a jueves 7:30 a.m. – 5 p.m. · Viernes 7:30 a.m. – 4 p.m.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explora</h3>
+        <p><a href="#kits">Kits listos</a></p>
+        <p><a href="#productos">Escoge tus productos</a></p>
+        <p><a href="#arma-tu-kit">Arma tu kit</a></p>
+      </div>
+    </div>
+    <div class="container footer-note">Imágenes de referencia. Colores, referencias y disponibilidad se confirman en la cotización. Inventario actualizado el <span data-updated></span>.</div>
+  </footer>
+
+  <!-- Barra de "Tu kit" en celular (aparece al tener productos en el armador) -->
+  <div class="kit-bar" id="kitBar" hidden>
+    <div class="kit-bar-thumbs" id="kitBarThumbs" aria-hidden="true"></div>
+    <span class="kit-bar-text" id="kitBarText"></span>
+    <button type="button" class="btn btn-primary btn-sm" id="kitBarBtn">Ver mi kit ↓</button>
+  </div>
+
+  <!-- ===================== FLOTANTES ===================== -->
+  <a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+  <button class="cart-fab js-open-cart" type="button" aria-label="Ver mi cotización">
+    <span aria-hidden="true">🛍️</span>
+    <span class="cart-fab-count" data-cart-count>0</span>
+  </button>
+
+  <!-- ============================ CARRITO ============================ -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Mi cotización" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>🛍️ Mi cotización</h2>
+      <button type="button" class="icon-btn js-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-empty" id="cartEmpty">Aún no has agregado nada. Elige un <a href="#kits" class="js-close">kit listo</a> o <a href="#productos" class="js-close">escoge tus productos</a>.</p>
+      <ul class="cart-list" id="cartList"></ul>
+    </div>
+    <div class="drawer-foot">
+      <p class="drawer-total" id="cartTotal"></p>
+      <button type="button" class="btn btn-primary btn-block js-open-quote" id="cartQuoteBtn">Solicitar cotización</button>
+      <button type="button" class="btn-link" id="cartClear">Vaciar</button>
+    </div>
+  </aside>
+
+  <!-- ========================== COTIZACIÓN ========================== -->
+  <div class="modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="drawer-head">
+        <h2 id="quoteTitle">📩 Solicitar cotización</h2>
+        <button type="button" class="icon-btn js-close" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="quoteForm" class="quote-form" novalidate>
+        <div class="quote-summary" id="quoteSummary"></div>
+        <div class="form-grid">
+          <label class="field"><span>Nombre *</span><input name="nombre" required autocomplete="name"></label>
+          <label class="field"><span>Empresa *</span><input name="empresa" required autocomplete="organization"></label>
+          <label class="field"><span>Correo *</span><input name="correo" type="email" required autocomplete="email"></label>
+          <label class="field"><span>Teléfono *</span><input name="telefono" type="tel" required autocomplete="tel"></label>
+          <label class="field"><span>Fecha ideal de entrega</span><input name="fecha" type="date"></label>
+          <label class="field"><span>Tu asesor *</span><select name="asesor" id="asesorSelect" required></select></label>
+          <label class="field field-wide"><span>Comentarios</span><textarea name="comentarios" rows="3" placeholder="Presupuesto aproximado por kit, colores de marca, ciudad de entrega…"></textarea></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+          <button type="button" class="btn btn-outline" id="copyRequestBtn">Copiar solicitud</button>
+        </div>
+        <p class="form-note">Se abrirá tu correo con la solicitud lista para enviar a tu asesor.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================== VISTA DE PRODUCTO ======================== -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmName" aria-hidden="true">
+    <div class="modal-card product-card">
+      <button type="button" class="icon-btn product-close js-close" aria-label="Cerrar">✕</button>
+      <div class="pm-media"><img id="pmPhoto" alt=""></div>
+      <div class="pm-body">
+        <span class="pm-cat" id="pmCat"></span>
+        <h2 id="pmName"></h2>
+        <p class="pm-code" id="pmCode"></p>
+        <div class="pm-colors" id="pmColorsWrap">
+          <span class="summary-label">🎨 Colores con inventario</span>
+          <ul id="pmColors"></ul>
+        </div>
+        <div class="pm-actions">
+          <button type="button" class="btn btn-primary btn-block" id="pmKit">Agregar a mi kit</button>
+          <div class="pm-quote">
+            <span class="summary-label">O cotízalo solo</span>
+            <div class="pm-quote-row">
+              <div class="qty" data-qty id="pmQty">
+                <button type="button" class="qty-btn" data-step="-1" aria-label="Menos">−</button>
+                <input type="number" inputmode="numeric" aria-label="Cantidad de unidades">
+                <button type="button" class="qty-btn" data-step="1" aria-label="Más">+</button>
+              </div>
+              <button type="button" class="btn btn-gold" id="pmQuote">Cotizar este producto</button>
+            </div>
+            <small class="field-hint" id="pmQtyHint"></small>
+          </div>
+        </div>
+        <a class="pm-link" id="pmLink" href="#" target="_blank" rel="noopener">Ver ficha técnica (medidas y marcación) ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Plantilla de tarjeta de kit -->
+  <template id="kitTemplate">
+    <article class="kit-card reveal-on-scroll">
+      <div class="kit-media">
+        <img class="kit-photo" alt="" loading="lazy">
+        <span class="kit-line"></span>
+        <span class="kit-tag" hidden></span>
+      </div>
+      <div class="kit-body">
+        <span class="kit-number"></span>
+        <h3 class="kit-name"></h3>
+        <p class="kit-desc"></p>
+        <ul class="kit-contents"></ul>
+        <div class="kit-foot">
+          <div class="qty" data-qty>
+            <button type="button" class="qty-btn" data-step="-1" aria-label="Menos">−</button>
+            <input type="number" inputmode="numeric" aria-label="Cantidad de kits">
+            <button type="button" class="qty-btn" data-step="1" aria-label="Más">+</button>
+          </div>
+          <button type="button" class="btn btn-primary kit-add">Agregar</button>
+        </div>
+        <div class="kit-meta">
+          <small class="kit-min"></small>
+          <button type="button" class="kit-custom">✏️ Personalizar</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="assets/js/catalogo-cataprom.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
