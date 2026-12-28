@@ -210,9 +210,10 @@ const KITS = [
       { item: "of-654" },
       { item: "glimmer" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja individual en kraft" },
+      { name: "Caja individual en kraft + cinta azul en satín + moño" },
     ],
     pack: "caja-individual",
+    photo: "assets/img/kits/kit-05-signature.webp",
   },
   {
     id: "oficina-ideal",
