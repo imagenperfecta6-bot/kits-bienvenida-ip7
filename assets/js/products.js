@@ -257,6 +257,7 @@ const KITS = [
       { item: "cap-34" },
       { item: "va-666" },
     ],
+    photo: "assets/img/kits/kit-08-royal-desk.webp",
   },
   {
     id: "onboarding-esencial",
