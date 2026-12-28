@@ -179,7 +179,9 @@ const KITS = [
       { item: "mu-428" },
       { item: "of-434-2" },
       { item: "of-376-1" },
+      { name: "Tarjeta personalizada" },
     ],
+    photo: "assets/img/kits/kit-03-distincion.webp",
   },
   {
     id: "black-office",
