@@ -163,9 +163,10 @@ const KITS = [
       { item: "te-722" },
       { item: "te-579" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja kraft + cinta en satín + moño" },
+      { name: "Caja kraft + cinta azul en satín + moño" },
     ],
     pack: "caja-kraft",
+    photo: "assets/img/kits/kit-02-business-pro.webp",
   },
   {
     id: "distincion",
