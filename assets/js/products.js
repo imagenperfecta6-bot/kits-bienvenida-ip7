@@ -243,6 +243,7 @@ const KITS = [
       { item: "te-585" },
       { item: "bp-23" },
     ],
+    photo: "assets/img/kits/kit-07-luxury-office.webp",
   },
   {
     id: "royal-desk",
