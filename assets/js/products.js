@@ -190,13 +190,14 @@ const KITS = [
     line: "esencial",
     description: "Escritorio listo desde el primer día, con termo en bambú y caja kraft de presentación.",
     contents: [
-      { item: "va-1247" },
+      { item: "va-966-1" },
       { item: "mu-289" },
       { item: "of-575" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja kraft + cinta en satín + moño" },
+      { name: "Caja kraft + cinta azul en satín + moño" },
     ],
     pack: "caja-kraft",
+    photo: "assets/img/kits/kit-04-black-office.webp",
   },
   {
     id: "signature",
