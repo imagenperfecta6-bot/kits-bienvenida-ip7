@@ -20,8 +20,8 @@
         <img src="assets/img/brand/logo-ip7-azul.png" alt="Imagen Perfecta Sie7e — Asesores en Marketing" class="brand-logo" width="290" height="178">
       </a>
       <nav class="nav-links" aria-label="Principal">
-        <a href="#productos">Productos</a>
         <a href="#kits">Kits listos</a>
+        <a href="#productos">Productos</a>
         <a href="#ocasiones">Ocasiones</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
@@ -44,14 +44,14 @@
       <div class="blob blob-3" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="switch" role="navigation" aria-label="Accesos rápidos">
-          <a href="#productos" class="switch-item is-active">Arma tu kit</a>
-          <a href="#kits" class="switch-item">Kits listos</a>
+          <a href="#kits" class="switch-item is-active">Kits listos</a>
+          <a href="#productos" class="switch-item">Arma tu kit</a>
         </div>
         <h1>Haz que el primer día se recuerde con <span class="grad">merch personalizado</span> de verdad.</h1>
         <p class="hero-lead">Dale la bienvenida a tu equipo, tus clientes o tus estudiantes con productos útiles que llevan tu marca. Elige un kit listo o ármalo a tu medida: nosotros lo personalizamos, lo empacamos y te lo entregamos.</p>
         <div class="hero-actions">
-          <a href="#productos" class="btn btn-primary btn-lg btn-arrow">Escoger productos <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="#kits" class="btn btn-white btn-lg">Ver kits listos</a>
+          <a href="#kits" class="btn btn-primary btn-lg btn-arrow">Ver kits listos <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#productos" class="btn btn-white btn-lg">Armar mi kit</a>
         </div>
         <p class="hero-proof">
           <span class="dot-live" aria-hidden="true"></span>
@@ -61,13 +61,29 @@
       <div class="hero-float" id="heroFloat" aria-hidden="true"></div>
     </section>
 
-    <!-- ============== ESCOGE TUS PRODUCTOS / ARMA TU KIT (primero) ============== -->
-    <section class="section section-soft" id="productos">
+    <!-- ============================ KITS ============================ -->
+    <section class="section section-soft" id="kits">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="eyebrow">Kits listos</span>
+            <h2>Elige tu kit, súmale tu marca y listo</h2>
+            <p>Combinaciones pensadas para cada perfil. Agrégalas tal cual o ajústalas con <strong>Personalizar</strong>.</p>
+          </div>
+          <div class="pills" id="kitFilters" role="tablist" aria-label="Filtrar kits por línea"></div>
+        </div>
+        <div class="kits-grid" id="kitsGrid"></div>
+        <p class="swipe-hint" aria-hidden="true">Desliza para ver más kits →</p>
+      </div>
+    </section>
+
+    <!-- ============== ESCOGE TUS PRODUCTOS / ARMA TU KIT ============== -->
+    <section class="section" id="productos">
       <div class="container">
         <div class="section-head section-head-row">
           <div>
             <span class="eyebrow">Arma tu kit</span>
-            <h2>Escoge tus productos</h2>
+            <h2>¿Prefieres armarlo tú? Escoge tus productos</h2>
             <p>Más de mil referencias con inventario disponible. Agrega las que quieras a tu kit, elige el empaque y solicita tu cotización.</p>
           </div>
           <span class="badge-count"><strong data-count-items>1.000+</strong> referencias disponibles</span>
@@ -141,22 +157,6 @@
             <button type="button" class="btn-link" id="builderReset">Empezar de nuevo</button>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================ KITS ============================ -->
-    <section class="section" id="kits">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <span class="eyebrow">Kits listos</span>
-            <h2>¿Prefieres algo ya armado?</h2>
-            <p>Combinaciones pensadas para cada perfil. Agrégalas tal cual o ajústalas con <strong>Personalizar</strong>.</p>
-          </div>
-          <div class="pills" id="kitFilters" role="tablist" aria-label="Filtrar kits por línea"></div>
-        </div>
-        <div class="kits-grid" id="kitsGrid"></div>
-        <p class="swipe-hint" aria-hidden="true">Desliza para ver más kits →</p>
       </div>
     </section>
 

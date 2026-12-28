@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return [pack ? pack.name : null].concat(names).filter(Boolean).join(" · ");
   }
   function lineType(l) {
-    if (l.type === "kit") return `Kit ${lineLabel(kitById(l.id).line).replace(/s$/, "")}`;
+    if (l.type === "kit") return `Kit ${lineLabel(kitById(l.id).line).replace(/(les|s)$/, (m) => (m === "les" ? "l" : ""))}`;
     if (l.type === "product") return "Producto";
     return "Kit armado";
   }
@@ -310,7 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
         buildMosaic(mosaic, kitItems(kit));
         img.replaceWith(mosaic);
       }
-      $(".kit-line", node).textContent = lineLabel(kit.line).replace(/s$/, "");
+      $(".kit-line", node).textContent = lineLabel(kit.line).replace(/(les|s)$/, (m) => (m === "les" ? "l" : ""));
       if (kit.tag) {
         const tag = $(".kit-tag", node);
         tag.textContent = kit.tag;
