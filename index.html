@@ -105,7 +105,10 @@
                   <input type="search" id="builderSearch" placeholder="Busca por producto o referencia (ej. morral, TE-618)" aria-label="Buscar producto">
                 </label>
               </div>
-              <div class="tabs" id="builderTabs" role="tablist" aria-label="Categorías"></div>
+              <div class="cat-current">
+                <h4 id="currentCat" aria-live="polite"></h4>
+                <a href="#catGrid">Cambiar categoría ↑</a>
+              </div>
               <div class="item-grid" id="itemGrid"></div>
               <p class="item-empty" id="itemEmpty" hidden>No encontramos productos con esa búsqueda. Escríbelo en las notas de tu kit y lo buscamos por ti.</p>
               <div class="item-more">

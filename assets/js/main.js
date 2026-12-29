@@ -376,39 +376,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function renderTabs() {
-    const tabs = $("#builderTabs");
-    tabs.innerHTML = "";
-    tabs.classList.toggle("is-dimmed", !!builder.query);
-    BUILDER_CATEGORIES.forEach((cat) => {
-      const picked = builder.items.filter((id) => (itemById(id) || {}).category === cat.slug).length;
-      const active = builder.tab === cat.slug && !builder.query;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tab" + (active ? " is-active" : "");
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", active);
-      btn.textContent = `${cat.emoji} ${cat.label} `;
-      const num = document.createElement("span");
-      num.className = "tab-num";
-      num.textContent = catCount(cat.slug);
-      btn.appendChild(num);
-      if (picked) {
-        const badge = document.createElement("span");
-        badge.className = "tab-badge";
-        badge.textContent = picked;
-        btn.appendChild(badge);
-      }
-      btn.addEventListener("click", () => {
-        builder.tab = cat.slug;
-        builder.query = "";
-        builder.shown = CONFIG.pageSize;
-        $("#builderSearch").value = "";
-        renderTabs();
-        renderItems();
-      });
-      tabs.appendChild(btn);
+  // Marca en las tarjetas de arriba la categoría abierta y cuántos productos
+  // lleva el kit de cada una; el título sobre la grilla dice qué se está viendo.
+  function renderCategoryState() {
+    document.querySelectorAll("#catGrid .cat-card").forEach((card) => {
+      const slug = card.dataset.cat;
+      const picked = builder.items.filter((id) => (itemById(id) || {}).category === slug).length;
+      const active = builder.tab === slug && !builder.query;
+      card.classList.toggle("is-active", active);
+      card.setAttribute("aria-pressed", active);
+      const badge = $(".cat-picked", card);
+      badge.hidden = !picked;
+      badge.textContent = picked;
     });
+    const cat = catBy(builder.tab);
+    $("#currentCat").textContent = builder.query ? `Resultados para "${builder.query}"` : `${cat.emoji} ${cat.label}`;
   }
 
   function visibleItems() {
@@ -487,7 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!silent) showToast(`${itemById(id).name} agregado a tu kit`);
     }
     $("#builderMsg").textContent = "";
-    renderTabs();
+    renderCategoryState();
     renderItems();
     renderSummary();
     return true;
@@ -560,7 +542,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#builderMsg").textContent = "";
     builderQty.set(BUILDER_RULES.minKits);
     renderPacks();
-    renderTabs();
+    renderCategoryState();
     renderItems();
     renderSummary();
   }
@@ -592,7 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const first = itemById(builder.items[0]);
     if (first) builder.tab = first.category;
     renderPacks();
-    renderTabs();
+    renderCategoryState();
     renderItems();
     renderSummary();
     flashBuilder();
@@ -605,7 +587,7 @@ document.addEventListener("DOMContentLoaded", () => {
     searchTimer = setTimeout(() => {
       builder.query = e.target.value.trim();
       builder.shown = CONFIG.pageSize;
-      renderTabs();
+      renderCategoryState();
       renderItems();
     }, 150);
   });
@@ -948,7 +930,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderOccasion(0);
 
 
-  // Tarjetas de categoría ("Escoge tus productos") -> abren esa pestaña del armador.
+  // Tarjetas de categoría ("Escoge tus productos") -> abren esa categoría en el armador.
   const catGrid = $("#catGrid");
   BUILDER_CATEGORIES.forEach((cat) => {
     const n = catCount(cat.slug);
@@ -956,11 +938,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "cat-card reveal-on-scroll";
+    card.dataset.cat = cat.slug;
     card.style.setProperty("--tone", cat.tone);
     card.innerHTML = `
       <span class="cat-emoji" aria-hidden="true"></span>
       <span class="cat-info"><span class="cat-name"></span><span class="cat-hint"></span><span class="cat-num"></span></span>
-      <span class="cat-arrow" aria-hidden="true">→</span>`;
+      <span class="cat-picked" hidden></span>`;
     $(".cat-emoji", card).textContent = cat.emoji;
     $(".cat-name", card).textContent = cat.label;
     $(".cat-hint", card).textContent = cat.hint;
@@ -970,7 +953,7 @@ document.addEventListener("DOMContentLoaded", () => {
       builder.query = "";
       builder.shown = CONFIG.pageSize;
       $("#builderSearch").value = "";
-      renderTabs();
+      renderCategoryState();
       renderItems();
       $("#builderProducts").scrollIntoView({ behavior: "smooth", block: "start" });
     });
