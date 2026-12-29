@@ -52,9 +52,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const kitById = (id) => KITS.find((k) => k.id === id);
   const itemById = (id) => BUILDER_ITEMS.find((i) => i.id === id);
   const packById = (id) => BUILDER_PACKS.find((p) => p.id === id);
-  const catBy = (slug) => BUILDER_CATEGORIES.find((c) => c.slug === slug) || {};
+  // "Todos" es solo un filtro: ningún producto tiene esa categoría.
+  const ALL_CATEGORY = { slug: "todos", emoji: "🛍️", label: "Todos", hint: "Un poco de cada categoría", tone: "#fff3d1" };
+  const FILTERS = [ALL_CATEGORY, ...BUILDER_CATEGORIES];
+  const catBy = (slug) => FILTERS.find((c) => c.slug === slug) || {};
   const catLabel = (slug) => catBy(slug).label || "";
-  const catCount = (slug) => BUILDER_ITEMS.filter((i) => i.category === slug).length;
+  const catCount = (slug) => slug === ALL_CATEGORY.slug ? BUILDER_ITEMS.length : BUILDER_ITEMS.filter((i) => i.category === slug).length;
+
+  // Catálogo surtido: toma un producto de cada categoría por turnos.
+  const MIXED_ITEMS = (() => {
+    const groups = BUILDER_CATEGORIES.map((c) => BUILDER_ITEMS.filter((i) => i.category === c.slug));
+    const longest = Math.max(...groups.map((g) => g.length));
+    const mixed = [];
+    for (let k = 0; k < longest; k++) groups.forEach((g) => { if (g[k]) mixed.push(g[k]); });
+    return mixed;
+  })();
 
   // Tarjeta blanca flotante con la foto de un producto (hero, ocasiones, banner).
   function floatItem(item, style) {
@@ -403,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------------------------------------------------------------------
      ARMA TU KIT
      --------------------------------------------------------------------- */
-  const builder = { pack: null, tab: BUILDER_CATEGORIES[0].slug, query: "", shown: CONFIG.pageSize };
+  const builder = { pack: null, tab: ALL_CATEGORY.slug, query: "", shown: CONFIG.pageSize };
 
   // El kit que se está armando vive en el carrito.
   const activeKit = () => cart.find((l) => l.type === "custom" && l.draft);
@@ -479,6 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function visibleItems() {
+    if (!builder.query && builder.tab === ALL_CATEGORY.slug) return MIXED_ITEMS;
     if (!builder.query) return BUILDER_ITEMS.filter((i) => i.category === builder.tab);
     const words = normalize(builder.query).split(/\s+/).filter(Boolean);
     return BUILDER_ITEMS.filter((i) => {
@@ -906,7 +919,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Tarjetas de categoría ("Escoge tus productos") -> abren esa categoría en el armador.
   const catGrid = $("#catGrid");
-  BUILDER_CATEGORIES.forEach((cat) => {
+  FILTERS.forEach((cat) => {
     const n = catCount(cat.slug);
     if (!n) return;
     const card = document.createElement("button");
