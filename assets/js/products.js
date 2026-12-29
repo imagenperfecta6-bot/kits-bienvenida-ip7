@@ -272,7 +272,7 @@ const KITS = [
       { item: "of-434-2" },
       { item: "vinnie", name: "2 bolígrafos Vinnie" },
       { name: "Tarjeta personalizada" },
-      { name: "Caja kraft + cinta azul en satín + moño" },
+      { name: "Caja kraft personalizada" },
     ],
     pack: "caja-kraft",
     photo: "assets/img/kits/kit-09-onboarding.webp",
