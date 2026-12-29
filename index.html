@@ -84,7 +84,7 @@
           <div>
             <span class="eyebrow">Arma tu kit</span>
             <h2>¿Prefieres armarlo tú? Escoge tus productos</h2>
-            <p>Más de mil referencias con inventario disponible. Agrega las que quieras a tu kit, elige el empaque y solicita tu cotización.</p>
+            <p>Más de mil referencias con inventario disponible. Agrega las que quieras y revisa tu kit en el carrito.</p>
           </div>
           <span class="badge-count"><strong data-count-items>1.000+</strong> referencias disponibles</span>
         </div>
@@ -97,7 +97,7 @@
             <div class="builder-step" id="builderProducts">
               <div class="step-head">
                 <h3 class="step-title"><span class="step-num">1</span> Escoge los productos</h3>
-                <span class="step-counter" id="builderCounter">0 seleccionados</span>
+                <button type="button" class="step-counter js-open-cart" id="builderCounter">Ver carrito</button>
               </div>
               <div class="builder-tools">
                 <label class="search">
@@ -110,7 +110,7 @@
                 <a href="#catGrid">Cambiar categoría ↑</a>
               </div>
               <div class="item-grid" id="itemGrid"></div>
-              <p class="item-empty" id="itemEmpty" hidden>No encontramos productos con esa búsqueda. Escríbelo en las notas de tu kit y lo buscamos por ti.</p>
+              <p class="item-empty" id="itemEmpty" hidden>No encontramos productos con esa búsqueda. Escríbelo en los comentarios de tu solicitud y lo buscamos por ti.</p>
               <div class="item-more">
                 <button type="button" class="btn btn-outline" id="itemMore" hidden>Ver más productos</button>
                 <small class="item-count" id="itemCount"></small>
@@ -123,42 +123,6 @@
             </div>
           </div>
 
-          <aside class="builder-summary" id="builderSummary" aria-label="Resumen de tu kit">
-            <h3 class="step-title"><span class="step-num">3</span> Tu kit</h3>
-            <div class="summary-visual" id="summaryVisual" aria-hidden="true"></div>
-            <label class="field">
-              <span>Nombre del kit</span>
-              <input type="text" id="builderName" maxlength="60" placeholder="Ej. Kit nuevos ingresos 2027">
-            </label>
-            <div class="summary-block">
-              <span class="summary-label">Empaque</span>
-              <p class="summary-pack" id="summaryPack">Sin elegir</p>
-            </div>
-            <div class="summary-block">
-              <span class="summary-label">Productos</span>
-              <ul class="summary-list" id="summaryList"></ul>
-            </div>
-            <label class="check">
-              <input type="checkbox" id="builderCard" checked>
-              <span>Incluir tarjeta de bienvenida personalizada</span>
-            </label>
-            <div class="field">
-              <span>Cantidad de kits</span>
-              <div class="qty" data-qty>
-                <button type="button" class="qty-btn" data-step="-1" aria-label="Menos">−</button>
-                <input type="number" id="builderQty" inputmode="numeric" aria-label="Cantidad de kits">
-                <button type="button" class="qty-btn" data-step="1" aria-label="Más">+</button>
-              </div>
-              <small class="field-hint" id="builderQtyHint"></small>
-            </div>
-            <label class="field">
-              <span>Notas de personalización <small>(opcional)</small></span>
-              <textarea id="builderNotes" rows="2" maxlength="300" placeholder="Colores, tallas, técnica de marcación, fecha de entrega…"></textarea>
-            </label>
-            <p class="builder-msg" id="builderMsg" role="status"></p>
-            <button type="button" class="btn btn-primary btn-block" id="builderAdd">Agregar a mi cotización</button>
-            <button type="button" class="btn-link" id="builderReset">Empezar de nuevo</button>
-          </aside>
         </div>
       </div>
     </section>
@@ -221,7 +185,7 @@
           </details>
           <details>
             <summary>¿Puedo cambiar productos de un kit?</summary>
-            <p>Sí. Usa <strong>Personalizar</strong> en cualquier kit: se carga en el armador y puedes quitar, agregar o cambiar el empaque.</p>
+            <p>Sí. Usa <strong>Personalizar</strong> en cualquier kit: pasa a tu carrito y ahí puedes quitar productos, agregar otros o cambiar el empaque.</p>
           </details>
           <details>
             <summary>¿Puedo cotizar un producto suelto?</summary>
@@ -278,12 +242,6 @@
     <div class="container footer-note">Imágenes de referencia. Colores, referencias y disponibilidad se confirman en la cotización. Inventario actualizado el <span data-updated></span>.</div>
   </footer>
 
-  <!-- Barra de "Tu kit" en celular (aparece al tener productos en el armador) -->
-  <div class="kit-bar" id="kitBar" hidden>
-    <div class="kit-bar-thumbs" id="kitBarThumbs" aria-hidden="true"></div>
-    <span class="kit-bar-text" id="kitBarText"></span>
-    <button type="button" class="btn btn-primary btn-sm" id="kitBarBtn">Ver mi kit ↓</button>
-  </div>
 
   <!-- ===================== FLOTANTES ===================== -->
   <a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">

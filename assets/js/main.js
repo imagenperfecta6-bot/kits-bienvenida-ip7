@@ -134,7 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
      CARRITO (localStorage)
      Cada línea: { uid, type:"kit", id, qty }
                  { uid, type:"product", id, qty }       (producto suelto)
-                 { uid, type:"custom", name, pack, items:[ids], card, notes, qty }
+                 { uid, type:"custom", name, pack, items:[ids], card, notes, qty, draft }
+     `draft` marca el kit armado abierto: ahí entran los productos que se agregan.
      --------------------------------------------------------------------- */
   let cart = loadCart();
 
@@ -147,8 +148,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (l.type === "product") return !!itemById(l.id);
         if (l.type === "custom") {
           l.items = (l.items || []).filter((id) => itemById(id));
-          if (!packById(l.pack)) l.pack = BUILDER_PACKS[0].id; // empaques retirados (caja negra)
-          return true;
+          if (!packById(l.pack)) l.pack = null; // empaque retirado o sin elegir
+          return l.items.length > 0;
         }
         return false;
       });
@@ -159,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function saveCart() {
     try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(cart)); } catch (e) { /* modo privado */ }
     renderCart();
+    renderBuilder();
   }
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const cartKits = () => cart.filter((l) => l.type !== "product").reduce((sum, l) => sum + l.qty, 0);
@@ -171,6 +173,9 @@ document.addEventListener("DOMContentLoaded", () => {
     bumpCount();
     showToast(`${label} agregado a tu cotización (${fmt(qty)} und.)`);
   }
+
+  // Referencias en el carrito: cada producto de un kit armado cuenta.
+  const cartCount = () => cart.reduce((sum, l) => sum + (l.type === "custom" ? l.items.length : 1), 0);
 
   function bumpCount() {
     document.querySelectorAll("[data-cart-count]").forEach((el) => {
@@ -195,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (l.type === "kit") return kitById(l.id).contents.map((c) => c.name).join(" · ");
     if (l.type === "product") return `Ref. ${itemById(l.id).code} · ${catLabel(itemById(l.id).category)}`;
     const { pack, names } = customParts(l);
-    return [pack ? pack.name : null].concat(names).filter(Boolean).join(" · ");
+    return [pack ? pack.name : "Empaque por definir"].concat(names).join(" · ");
   }
   function lineType(l) {
     if (l.type === "kit") return `Kit ${lineLabel(kitById(l.id).line).replace(/(les|s)$/, (m) => (m === "les" ? "l" : ""))}`;
@@ -235,7 +240,12 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>`;
       $(".cart-type", li).textContent = lineType(l);
       $(".cart-name", li).textContent = lineTitle(l);
-      $(".cart-detail", li).textContent = lineDetail(l) + (l.notes ? ` — Nota: ${l.notes}` : "");
+      if (l.type === "custom") {
+        $(".cart-detail", li).textContent = l.notes || "";
+        $(".cart-detail", li).after(customEditor(l));
+      } else {
+        $(".cart-detail", li).textContent = lineDetail(l);
+      }
       setImage($(".cart-thumb", li), linePhoto(l), "kit");
       wireQty($("[data-qty]", li), min, l.qty, (n) => { l.qty = n; saveCart(); });
       $(".cart-remove", li).addEventListener("click", () => {
@@ -250,15 +260,57 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#cartQuoteBtn").disabled = empty;
     $("#cartClear").hidden = empty;
     $("#cartTotal").textContent = empty ? "" : summaryText();
-    document.querySelectorAll("[data-cart-count]").forEach((el) => { el.textContent = cart.length; });
+    document.querySelectorAll("[data-cart-count]").forEach((el) => { el.textContent = cartCount(); });
     $(".cart-fab").classList.toggle("is-visible", !empty);
+  }
+
+  /* Contenido editable de un kit armado dentro del carrito: productos, empaque
+     y tarjeta de bienvenida. */
+  function customEditor(l) {
+    const box = document.createElement("div");
+    box.className = "cart-kit";
+    box.innerHTML = `
+      <ul class="cart-items"></ul>
+      <label class="cart-pack"><span>Empaque</span><select></select></label>
+      <label class="check"><input type="checkbox"><span>Tarjeta de bienvenida personalizada</span></label>
+      <button type="button" class="cart-more"></button>`;
+    l.items.forEach((id) => {
+      const item = itemById(id);
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = `${item.name} · ${item.code}`;
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.setAttribute("aria-label", `Quitar ${item.name}`);
+      rm.textContent = "✕";
+      rm.addEventListener("click", () => removeFromKit(l, id));
+      li.append(label, rm);
+      $(".cart-items", box).appendChild(li);
+    });
+    const select = $("select", box);
+    select.add(new Option("Por definir", ""));
+    BUILDER_PACKS.forEach((p) => select.add(new Option(p.name, p.id)));
+    select.value = l.pack || "";
+    select.addEventListener("change", () => { l.pack = select.value || null; saveCart(); });
+    const card = $(".check input", box);
+    card.checked = !!l.card;
+    card.addEventListener("change", () => { l.card = card.checked; saveCart(); });
+    const more = $(".cart-more", box);
+    more.textContent = "+ Agregar más productos";
+    more.addEventListener("click", () => {
+      openKit(l);
+      saveCart();
+      closeAllPanels();
+      $("#productos").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return box;
   }
 
   function summaryText() {
     const kits = cartKits();
     const prods = cart.filter((l) => l.type === "product");
-    const parts = [`${cart.length} ${cart.length === 1 ? "referencia" : "referencias"}`];
-    if (kits) parts.push(`${fmt(kits)} kits`);
+    const parts = [];
+    if (kits) parts.push(`${fmt(kits)} kits en total`);
     if (prods.length) parts.push(`${prods.length} ${prods.length === 1 ? "producto suelto" : "productos sueltos"}`);
     return parts.join(" · ");
   }
@@ -343,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
       $(".kit-min", node).textContent = `Desde ${fmt(min)} kits`;
       const qty = wireQty($("[data-qty]", node), min, min);
       $(".kit-add", node).addEventListener("click", () => addLine("kit", kit.id, qty.get(), kitTitle(kit)));
-      $(".kit-custom", node).addEventListener("click", () => loadKitIntoBuilder(kit));
+      $(".kit-custom", node).addEventListener("click", () => customizeKit(kit));
       grid.appendChild(node);
     });
   }
@@ -351,7 +403,41 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------------------------------------------------------------------
      ARMA TU KIT
      --------------------------------------------------------------------- */
-  const builder = { pack: null, items: [], tab: BUILDER_CATEGORIES[0].slug, query: "", shown: CONFIG.pageSize };
+  const builder = { pack: null, tab: BUILDER_CATEGORIES[0].slug, query: "", shown: CONFIG.pageSize };
+
+  // El kit que se está armando vive en el carrito.
+  const activeKit = () => cart.find((l) => l.type === "custom" && l.draft);
+  const kitIds = () => (activeKit() || { items: [] }).items;
+  const activePack = () => (activeKit() || builder).pack;
+
+  // Deja un solo kit abierto: el que recibe los productos que se agreguen.
+  function openKit(line) {
+    cart.forEach((l) => { if (l.type === "custom") l.draft = l === line; });
+  }
+
+  function createKit(data) {
+    const used = cart.map((l) => Number((/^Kit armado (\d+)$/.exec(l.name || "") || [])[1]) || 0);
+    const line = {
+      uid: uid(),
+      type: "custom",
+      name: `Kit armado ${Math.max(0, ...used) + 1}`,
+      pack: null,
+      items: [],
+      card: true,
+      notes: "",
+      qty: BUILDER_RULES.minKits,
+      ...data,
+    };
+    cart.push(line);
+    openKit(line);
+    return line;
+  }
+
+  function removeFromKit(line, id) {
+    line.items = line.items.filter((x) => x !== id);
+    if (!line.items.length) cart = cart.filter((l) => l !== line);
+    saveCart();
+  }
 
   function renderPacks() {
     const grid = $("#packGrid");
@@ -359,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
     BUILDER_PACKS.forEach((pack) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      const selected = builder.pack === pack.id;
+      const selected = activePack() === pack.id;
       btn.className = "pack-card" + (selected ? " is-selected" : "");
       btn.setAttribute("aria-pressed", selected);
       btn.innerHTML = `<span class="pack-emoji" aria-hidden="true"></span><span class="pack-name"></span><span class="pack-desc"></span>`;
@@ -367,10 +453,9 @@ document.addEventListener("DOMContentLoaded", () => {
       $(".pack-name", btn).textContent = pack.name;
       $(".pack-desc", btn).textContent = pack.description;
       btn.addEventListener("click", () => {
-        builder.pack = selected ? null : pack.id;
-        $("#builderMsg").textContent = "";
-        renderPacks();
-        renderSummary();
+        // Sin productos todavía: se recuerda y se aplica al crear el kit.
+        (activeKit() || builder).pack = selected ? null : pack.id;
+        saveCart();
       });
       grid.appendChild(btn);
     });
@@ -381,7 +466,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderCategoryState() {
     document.querySelectorAll("#catGrid .cat-card").forEach((card) => {
       const slug = card.dataset.cat;
-      const picked = builder.items.filter((id) => (itemById(id) || {}).category === slug).length;
+      const picked = kitIds().filter((id) => (itemById(id) || {}).category === slug).length;
       const active = builder.tab === slug && !builder.query;
       card.classList.toggle("is-active", active);
       card.setAttribute("aria-pressed", active);
@@ -411,7 +496,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#itemMore").hidden = all.length <= builder.shown;
     $("#itemCount").textContent = all.length ? `Mostrando ${fmt(items.length)} de ${fmt(all.length)} productos` : "";
     items.forEach((item) => {
-      const selected = builder.items.includes(item.id);
+      const selected = kitIds().includes(item.id);
       const card = document.createElement("div");
       card.className = "option-card" + (selected ? " is-selected" : "");
       card.innerHTML = `
@@ -448,137 +533,55 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  $("#kitBarBtn").addEventListener("click", () => {
-    $("#builderSummary").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-
   $("#itemMore").addEventListener("click", () => {
     builder.shown += CONFIG.pageSize;
     renderItems();
   });
 
-  function toggleItem(id, silent) {
-    if (builder.items.includes(id)) {
-      builder.items = builder.items.filter((x) => x !== id);
-    } else {
-      if (builder.items.length >= BUILDER_RULES.maxItems) {
-        showToast(`Un kit puede tener máximo ${BUILDER_RULES.maxItems} productos.`);
-        return false;
-      }
-      builder.items.push(id);
-      if (!silent) showToast(`${itemById(id).name} agregado a tu kit`);
+  function toggleItem(id) {
+    const line = activeKit();
+    const item = itemById(id);
+    if (line && line.items.includes(id)) {
+      removeFromKit(line, id);
+      showToast(`${item.name} quitado de tu cotización`);
+      return;
     }
-    $("#builderMsg").textContent = "";
-    renderCategoryState();
-    renderItems();
-    renderSummary();
-    return true;
+    if (line && line.items.length >= BUILDER_RULES.maxItems) {
+      showToast(`Un kit puede tener máximo ${BUILDER_RULES.maxItems} productos.`);
+      return;
+    }
+    (line || createKit({ pack: builder.pack })).items.push(id);
+    saveCart();
+    bumpCount();
+    showToast(`${item.name} agregado a tu cotización`);
   }
 
-  function renderSummary() {
-    const pack = packById(builder.pack);
-    $("#summaryPack").textContent = pack ? `${pack.name} — ${pack.description}` : "Sin elegir";
-    const n = builder.items.length;
-    const counter = $("#builderCounter");
-    const counterText = `${n} ${n === 1 ? "seleccionado" : "seleccionados"}`;
-    if (counter.textContent !== counterText) {
-      counter.textContent = counterText;
-      counter.classList.remove("bump");
-      void counter.offsetWidth;
-      counter.classList.add("bump");
-    }
-    const visual = $("#summaryVisual");
-    const barThumbs = $("#kitBarThumbs");
-    visual.innerHTML = "";
-    barThumbs.innerHTML = "";
-    builder.items.forEach((id, k) => {
-      const it = itemById(id);
-      const img = document.createElement("img");
-      img.alt = "";
-      setImage(img, it.photo, it.category);
-      visual.appendChild(img);
-      if (k < 3) barThumbs.appendChild(img.cloneNode());
-    });
-    // Barra inferior (celular): conteo + acceso al resumen.
-    $("#kitBar").hidden = n === 0;
-    $("#kitBarText").textContent = `${n} ${n === 1 ? "producto" : "productos"} en tu kit`;
-    const list = $("#summaryList");
-    list.innerHTML = "";
-    if (!n) {
-      const li = document.createElement("li");
-      li.className = "summary-empty";
-      li.textContent = `Elige al menos ${BUILDER_RULES.minItems} productos.`;
-      list.appendChild(li);
-    }
-    builder.items.forEach((id) => {
-      const item = itemById(id);
-      const li = document.createElement("li");
-      const label = document.createElement("span");
-      label.textContent = `${item.name} · ${item.code}`;
-      li.appendChild(label);
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "summary-remove";
-      rm.setAttribute("aria-label", `Quitar ${item.name}`);
-      rm.textContent = "✕";
-      rm.addEventListener("click", () => toggleItem(id));
-      li.appendChild(rm);
-      list.appendChild(li);
-    });
-  }
-
-  const builderQty = wireQty($("#builderSummary [data-qty]"), BUILDER_RULES.minKits, BUILDER_RULES.minKits);
-  $("#builderQtyHint").textContent = `Mínimo ${fmt(BUILDER_RULES.minKits)} kits.`;
-
-  function resetBuilder() {
-    builder.pack = null;
-    builder.items = [];
-    builder.query = "";
-    builder.shown = CONFIG.pageSize;
-    $("#builderSearch").value = "";
-    $("#builderName").value = "";
-    $("#builderNotes").value = "";
-    $("#builderCard").checked = true;
-    $("#builderMsg").textContent = "";
-    builderQty.set(BUILDER_RULES.minKits);
+  function renderBuilder() {
+    const n = kitIds().length;
+    $("#builderCounter").textContent = n ? `${n} en tu kit · Ver carrito` : "Ver carrito";
     renderPacks();
     renderCategoryState();
     renderItems();
-    renderSummary();
   }
 
-  function flashBuilder() {
-    const section = $("#builder");
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-    section.classList.remove("is-flash");
-    void section.offsetWidth;
-    section.classList.add("is-flash");
-  }
-
-  /* "Personalizar" un kit listo: carga sus productos y empaque en el armador.
-     Lo que no está en el catálogo de productos pasa a las notas. */
-  function loadKitIntoBuilder(kit) {
-    resetBuilder();
-    builder.pack = kit.pack || null;
-    const extras = [];
-    kit.contents.forEach((c) => {
-      if (c.item && itemById(c.item)) {
-        if (!builder.items.includes(c.item)) builder.items.push(c.item);
-      } else if (!/tarjeta personalizada|caja|empaque/i.test(c.name)) {
-        extras.push(c.name);
-      }
+  /* "Personalizar" un kit listo: lo pasa al carrito como kit armado y abre el
+     carrito para ajustarlo. Lo que no está en el catálogo pasa a las notas. */
+  function customizeKit(kit) {
+    const items = [...new Set(kit.contents.map((c) => c.item).filter((id) => id && itemById(id)))];
+    const extras = kit.contents
+      .filter((c) => !c.item && !/tarjeta personalizada|caja|empaque/i.test(c.name))
+      .map((c) => c.name);
+    createKit({
+      name: `${kit.name} personalizado`,
+      pack: kit.pack || null,
+      items,
+      card: kit.contents.some((c) => /tarjeta personalizada/i.test(c.name)),
+      notes: extras.length ? `Incluir también: ${extras.join(", ")}.` : "",
     });
-    $("#builderCard").checked = kit.contents.some((c) => /tarjeta personalizada/i.test(c.name));
-    $("#builderName").value = `${kit.name} personalizado`;
-    if (extras.length) $("#builderNotes").value = `Incluir también: ${extras.join(", ")}.`;
-    const first = itemById(builder.items[0]);
-    if (first) builder.tab = first.category;
-    renderPacks();
-    renderCategoryState();
-    renderItems();
-    renderSummary();
-    flashBuilder();
-    showToast(`${kitTitle(kit)} cargado en el armador. Ajústalo a tu gusto.`);
+    if (items.length) builder.tab = itemById(items[0]).category;
+    saveCart();
+    bumpCount();
+    openPanel(drawer);
   }
 
   let searchTimer = null;
@@ -592,33 +595,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 150);
   });
 
-  $("#builderReset").addEventListener("click", resetBuilder);
-
-  $("#builderAdd").addEventListener("click", () => {
-    const msg = $("#builderMsg");
-    if (!builder.pack) { msg.textContent = "Elige un empaque (paso 1)."; return; }
-    if (builder.items.length < BUILDER_RULES.minItems) {
-      msg.textContent = `Agrega al menos ${BUILDER_RULES.minItems} productos (paso 2).`;
-      return;
-    }
-    const customCount = cart.filter((l) => l.type === "custom").length;
-    const name = $("#builderName").value.trim() || `Kit personalizado ${customCount + 1}`;
-    cart.push({
-      uid: uid(),
-      type: "custom",
-      name,
-      pack: builder.pack,
-      items: builder.items.slice(),
-      card: $("#builderCard").checked,
-      notes: $("#builderNotes").value.trim(),
-      qty: builderQty.get(),
-    });
-    saveCart();
-    bumpCount();
-    showToast(`"${name}" agregado a tu cotización`);
-    resetBuilder();
-  });
-
   /* ---------------------------------------------------------------------
      VISTA DE PRODUCTO — agregar al kit o cotizarlo suelto
      --------------------------------------------------------------------- */
@@ -627,7 +603,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let pmItem = null;
 
   function renderPmKitButton() {
-    const inKit = builder.items.includes(pmItem.id);
+    const inKit = kitIds().includes(pmItem.id);
     $("#pmKit").textContent = inKit ? "✓ En tu kit — quitar" : "Agregar a mi kit";
     $("#pmKit").classList.toggle("btn-ghost", inKit);
     $("#pmKit").classList.toggle("btn-primary", !inKit);
@@ -660,10 +636,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   $("#pmKit").addEventListener("click", () => {
-    if (toggleItem(pmItem.id, true) === false) return;
-    const inKit = builder.items.includes(pmItem.id);
+    toggleItem(pmItem.id);
     renderPmKitButton();
-    showToast(inKit ? `${pmItem.name} agregado a tu kit (paso 2)` : `${pmItem.name} quitado de tu kit`);
   });
 
   $("#pmQuote").addEventListener("click", () => {
@@ -769,7 +743,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const items = l.items.map((id) => contentText(itemById(id)));
       if (l.card) items.push("Tarjeta personalizada");
       return `• ${l.name} [KIT ARMADO] — ${fmt(l.qty)} kits\n` +
-        `   Empaque: ${pack ? pack.name : "-"}\n` +
+        `   Empaque: ${pack ? pack.name : "Por definir"}\n` +
         `   Productos: ${items.join(", ")}` +
         (l.notes ? `\n   Notas: ${l.notes}` : "");
     }).join("\n\n");
@@ -962,7 +936,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderKitFilters();
   renderKits();
-  resetBuilder();
+  renderBuilder();
   renderCart();
   observeReveal();
 });

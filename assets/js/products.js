@@ -70,7 +70,6 @@ const BUILDER_PACKS = [
 
 // Reglas.
 const BUILDER_RULES = {
-  minItems: 2,   // productos mínimos dentro de un kit armado
   maxItems: 10,  // productos máximos dentro de un kit armado
   minKits: 20,   // cantidad mínima de kits a cotizar
   minUnits: 20,  // cantidad mínima al cotizar un producto suelto
