@@ -136,7 +136,7 @@ const KIT_LINES = [
 const KITS = [
   {
     id: "royal-desk",
-    number: "08",
+    number: "01",
     name: "Royal Desk",
     line: "premium",
     description: "Línea Urban Travel completa: tu marca acompañando al equipo dentro y fuera de la oficina.",
@@ -150,7 +150,7 @@ const KITS = [
   },
   {
     id: "onboarding-esencial",
-    number: "09",
+    number: "02",
     name: "Onboarding Esencial",
     line: "esencial",
     tag: "Nuevo",
@@ -168,7 +168,7 @@ const KITS = [
   },
   {
     id: "universitario",
-    number: "10",
+    number: "03",
     name: "Universitario",
     line: "esencial",
     tag: "Nuevo",
@@ -184,7 +184,7 @@ const KITS = [
   },
   {
     id: "executive-black",
-    number: "01",
+    number: "04",
     name: "Executive Black",
     line: "ejecutivo",
     tag: "Más elegido",
@@ -201,7 +201,7 @@ const KITS = [
   },
   {
     id: "business-pro",
-    number: "02",
+    number: "05",
     name: "Business Pro",
     line: "ejecutivo",
     description: "Set ejecutivo para el día a día comercial y las primeras reuniones con clientes.",
@@ -218,7 +218,7 @@ const KITS = [
   },
   {
     id: "distincion",
-    number: "03",
+    number: "06",
     name: "Distinción",
     line: "esencial",
     description: "Colorido y práctico: tula, mug y libreta en los colores de tu marca.",
@@ -233,7 +233,7 @@ const KITS = [
   },
   {
     id: "black-office",
-    number: "04",
+    number: "07",
     name: "Black Office",
     line: "esencial",
     description: "Escritorio listo desde el primer día, con termo en bambú y caja kraft de presentación.",
@@ -249,7 +249,7 @@ const KITS = [
   },
   {
     id: "signature",
-    number: "05",
+    number: "08",
     name: "Signature",
     line: "ejecutivo",
     description: "Denim reciclado y libreta Urban Business: un detalle con estilo propio.",
@@ -265,7 +265,7 @@ const KITS = [
   },
   {
     id: "oficina-ideal",
-    number: "06",
+    number: "09",
     name: "Oficina Ideal",
     line: "esencial",
     description: "Organización y productividad: calendario con notas adhesivas, set de escritorio y mug metálico.",
@@ -281,7 +281,7 @@ const KITS = [
   },
   {
     id: "luxury-office",
-    number: "07",
+    number: "10",
     name: "Luxury Office",
     line: "premium",
     tag: "Tecnología",
