@@ -589,12 +589,24 @@ input,select,textarea{ font:inherit; color:inherit; }
 button.step-counter{ color:var(--blue); cursor:pointer; }
 button.step-counter:hover{ border-color:var(--blue); }
 .cart-kit{ display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
-.cart-items{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
-.cart-items li{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.82rem; padding:4px 4px 4px 10px; background:var(--soft); border-radius:8px; }
-.cart-items button{ flex:none; width:32px; height:32px; border:0; background:none; color:var(--muted); }
+.cart-item.is-custom{ grid-template-columns:1fr; padding:14px; }
+.cart-items{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.cart-items li{ display:flex; align-items:center; gap:12px; padding:6px; background:var(--soft); border-radius:12px; }
+.cart-items img{ flex:none; width:56px; height:56px; border-radius:9px; object-fit:contain; background:#fff; padding:3px; }
+.cart-item-text{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.cart-item-text strong{ font-size:.86rem; font-weight:600; line-height:1.3; }
+.cart-item-text small{ font-size:.74rem; color:var(--muted); }
+.cart-items button{ flex:none; width:36px; height:36px; border:0; background:none; color:var(--muted); }
 .cart-items button:hover{ color:var(--danger); }
-.cart-pack{ display:flex; align-items:center; gap:10px; font-size:.82rem; font-weight:600; }
-.cart-pack select{ flex:1; min-width:0; padding:8px 10px; border:1.5px solid var(--line); border-radius:10px; background:#fff; }
+.cart-pack-title{ display:block; margin-bottom:8px; font-size:.84rem; font-weight:600; }
+.cart-pack-options{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.cart-pack-option{
+  display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 4px; text-align:center;
+  border:1.5px solid var(--line); border-radius:12px; background:#fff; font-size:.76rem; font-weight:600; line-height:1.25;
+}
+.cart-pack-option:hover{ border-color:var(--blue); }
+.cart-pack-option.is-selected{ border-color:var(--blue); background:var(--soft); color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); }
+.cart-pack-emoji{ font-size:1.5rem; line-height:1.2; }
 .cart-kit .check{ font-size:.82rem; }
 .cart-more{ align-self:flex-start; border:0; background:none; padding:6px 0; color:var(--blue); font-weight:600; font-size:.84rem; }
 .cart-more:hover{ text-decoration:underline; }

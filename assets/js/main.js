@@ -224,8 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const kit = kitById(l.id);
       return kit.photo || (kitItems(kit)[0] || {}).photo;
     }
-    if (l.type === "product") return itemById(l.id).photo;
-    return (l.items.map(itemById).find(Boolean) || {}).photo;
+    return itemById(l.id).photo;
   }
 
   function renderCart() {
@@ -258,7 +257,13 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         $(".cart-detail", li).textContent = lineDetail(l);
       }
-      setImage($(".cart-thumb", li), linePhoto(l), "kit");
+      // El kit armado muestra la foto de cada producto en su lista.
+      if (l.type === "custom") {
+        li.classList.add("is-custom");
+        $(".cart-thumb", li).remove();
+      } else {
+        setImage($(".cart-thumb", li), linePhoto(l), "kit");
+      }
       wireQty($("[data-qty]", li), min, l.qty, (n) => { l.qty = n; saveCart(); });
       $(".cart-remove", li).addEventListener("click", () => {
         cart = cart.filter((x) => x.uid !== l.uid);
@@ -283,33 +288,44 @@ document.addEventListener("DOMContentLoaded", () => {
     box.className = "cart-kit";
     box.innerHTML = `
       <ul class="cart-items"></ul>
-      <label class="cart-pack"><span>Empaque</span><select></select></label>
-      <label class="check"><input type="checkbox"><span>Tarjeta de bienvenida personalizada</span></label>
-      <button type="button" class="cart-more"></button>`;
+      <button type="button" class="cart-more">+ Agregar más productos</button>
+      <div class="cart-pack" role="group" aria-label="Empaque">
+        <span class="cart-pack-title">Elige el empaque</span>
+        <div class="cart-pack-options"></div>
+      </div>
+      <label class="check"><input type="checkbox"><span>Tarjeta de bienvenida personalizada</span></label>`;
     l.items.forEach((id) => {
       const item = itemById(id);
       const li = document.createElement("li");
-      const label = document.createElement("span");
-      label.textContent = `${item.name} · ${item.code}`;
+      li.innerHTML = `<img alt=""><span class="cart-item-text"><strong></strong><small></small></span>`;
+      setImage($("img", li), item.photo, item.category);
+      $("strong", li).textContent = item.name;
+      $("small", li).textContent = item.code;
       const rm = document.createElement("button");
       rm.type = "button";
       rm.setAttribute("aria-label", `Quitar ${item.name}`);
       rm.textContent = "✕";
       rm.addEventListener("click", () => removeFromKit(l, id));
-      li.append(label, rm);
+      li.appendChild(rm);
       $(".cart-items", box).appendChild(li);
     });
-    const select = $("select", box);
-    select.add(new Option("Por definir", ""));
-    BUILDER_PACKS.forEach((p) => select.add(new Option(p.name, p.id)));
-    select.value = l.pack || "";
-    select.addEventListener("change", () => { l.pack = select.value || null; saveCart(); });
+    // Tocar el empaque elegido lo quita (queda "Por definir").
+    BUILDER_PACKS.forEach((p) => {
+      const selected = l.pack === p.id;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cart-pack-option" + (selected ? " is-selected" : "");
+      btn.setAttribute("aria-pressed", selected);
+      btn.innerHTML = `<span class="cart-pack-emoji" aria-hidden="true"></span><span></span>`;
+      btn.firstChild.textContent = p.emoji;
+      btn.lastChild.textContent = p.name;
+      btn.addEventListener("click", () => { l.pack = selected ? null : p.id; saveCart(); });
+      $(".cart-pack-options", box).appendChild(btn);
+    });
     const card = $(".check input", box);
     card.checked = !!l.card;
     card.addEventListener("change", () => { l.card = card.checked; saveCart(); });
-    const more = $(".cart-more", box);
-    more.textContent = "+ Agregar más productos";
-    more.addEventListener("click", () => {
+    $(".cart-more", box).addEventListener("click", () => {
       openKit(l);
       saveCart();
       closeAllPanels();
