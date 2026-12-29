@@ -179,9 +179,9 @@ const KITS = [
     description: "Bienvenida para estudiantes con los colores y el escudo de tu institución.",
     contents: [
       { item: "va-845" },
-      { item: "mu-381" },
-      { item: "of-674" },
-      { item: "va-1247" },
+      { item: "mu-199" },
+      { item: "of-497" },
+      { item: "va-966-1" },
     ],
     pack: "bolsa",
     photo: "assets/img/kits/kit-10-universitario.webp",
