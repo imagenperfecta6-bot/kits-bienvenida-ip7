@@ -45,6 +45,10 @@ const BUILDER_CATEGORIES = [
 const CATAPROM_URL = "https://ip7.cataprom.com/producto-cataprom/";
 const CATALOG_UPDATED = typeof CATAPROM_UPDATED !== "undefined" ? CATAPROM_UPDATED : "";
 
+// Referencias que van al final de "Todos", de su categoría y de las búsquedas.
+const LAST_CODES = ["HO-373", "HO-367", "CP-289", "JU-94", "JU-62", "RE-190"];
+const isLast = (item) => LAST_CODES.includes(item.code);
+
 const BUILDER_ITEMS = CATAPROM_ROWS
   .filter(([, , category]) => BUILDER_CATEGORIES.some((c) => c.slug === category))
   .map(([code, name, category, slug, colors, path]) => ({
@@ -59,7 +63,8 @@ const BUILDER_ITEMS = CATAPROM_ROWS
       return { name: (cname || "").trim(), hex: (hex || "").trim() };
     }).filter((c) => c.name) : [],
     url: CATAPROM_URL + path,
-  }));
+  }))
+  .sort((a, b) => isLast(a) - isLast(b));
 
 // Paso 1: empaque (se elige uno solo).
 const BUILDER_PACKS = [

@@ -7,7 +7,7 @@ const CONFIG = {
   // Correo en copia (cc) de TODA solicitud de cotización (Sneyther Linares).
   quoteEmail: "Mercadeo@ip7.com.co",
   storageKey: "ip7_bienvenida_cart",
-  pageSize: 24, // productos por tanda en "Arma tu kit"
+  pageSize: 60, // productos por tanda en "Arma tu kit"
   // WhatsApp de servicio al cliente IP7 (el que publica ip7.cataprom.com).
   whatsapp: "573008181464",
   whatsappText: "Hola, vengo del catálogo de Kits de Bienvenida y quiero cotizar.",
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const longest = Math.max(...groups.map((g) => g.length));
     const mixed = [];
     for (let k = 0; k < longest; k++) groups.forEach((g) => { if (g[k]) mixed.push(g[k]); });
-    return mixed;
+    return mixed.sort((a, b) => isLast(a) - isLast(b));
   })();
 
   // Tarjeta blanca flotante con la foto de un producto (hero, ocasiones, banner).
