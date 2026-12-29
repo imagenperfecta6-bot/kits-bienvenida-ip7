@@ -271,10 +271,11 @@ const KITS = [
       { item: "mu-112" },
       { item: "of-434-2" },
       { item: "vinnie", name: "2 bolígrafos Vinnie" },
-      { name: "Caja kraft personalizada" },
+      { name: "Tarjeta personalizada" },
+      { name: "Caja kraft + cinta azul en satín + moño" },
     ],
     pack: "caja-kraft",
-    photo: "assets/img/kits/kit-09-onboarding.jpg",
+    photo: "assets/img/kits/kit-09-onboarding.webp",
   },
   {
     id: "universitario",
