@@ -93,7 +93,8 @@ const OCCASIONS = [
     body: "Haz que cada persona nueva se sienta parte del equipo desde el primer día, con productos útiles que llevan tu marca a todas partes.",
     cta: "Ver kits de bienvenida",
     line: "esencial",
-    items: ["va-1152", "mu-487", "of-726", "cap-34"],
+    photo: "assets/img/ocasiones/bienvenida.webp",
+    alt: "Morral negro, mug, libreta y gorra azules con logo sobre un escritorio",
   },
   {
     id: "logros",
@@ -103,7 +104,8 @@ const OCCASIONS = [
     body: "Un detalle ejecutivo dice gracias mejor que cualquier correo. Kits elegantes para quinquenios, ascensos y equipos que superaron la meta.",
     cta: "Ver kits ejecutivos",
     line: "ejecutivo",
-    items: ["of-680", "diplomat", "te-722", "mu-487"],
+    photo: "assets/img/ocasiones/logros.webp",
+    alt: "Libreta ejecutiva, bolígrafo, portatarjetas y mug sobre un escritorio de madera",
   },
   {
     id: "clientes",
@@ -113,7 +115,8 @@ const OCCASIONS = [
     body: "Kits premium con tecnología y línea Urban Travel para cerrar negocios, agradecer alianzas y abrir puertas.",
     cta: "Ver kits premium",
     line: "premium",
-    items: ["va-1040", "bp-23", "te-585", "so-84"],
+    photo: "assets/img/ocasiones/clientes.webp",
+    alt: "Morral ejecutivo, audífonos inalámbricos y pila recargable",
   },
   {
     id: "eventos",
@@ -123,7 +126,8 @@ const OCCASIONS = [
     body: "Escoge productos sueltos o arma tu propio kit para entregar en tu stand, en una capacitación o en el lanzamiento de tu marca.",
     cta: "Escoger productos",
     target: "productos",
-    items: ["va-574", "mu-428", "of-434-2", "vinnie"],
+    photo: "assets/img/ocasiones/eventos.webp",
+    alt: "Bolsa, botilito, libreta y mouse pad azules marcados con el mismo logo",
   },
 ];
 

@@ -910,11 +910,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const pill = document.querySelector(`#kitFilters .pill[data-filter="${o.line}"]`);
       if (pill) pill.click();
     };
-    const items = $("#occItems");
-    items.innerHTML = "";
-    o.items.map(itemById).filter(Boolean).forEach((it, k) => {
-      items.appendChild(floatItem(it, { "--r": `${k % 2 ? 4 : -4}deg`, "--delay": `${-k * 1.2}s` }));
-    });
+    $("#occPhoto").src = o.photo;
+    $("#occPhoto").alt = o.alt;
     const panel = $("#occPanel");
     panel.classList.remove("is-switching");
     void panel.offsetWidth;
